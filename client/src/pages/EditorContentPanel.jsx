@@ -1,8 +1,8 @@
 import React from "react";
 
 /**
- * Edits all content sections. Single source of truth: content + setContent from Editor.
- * No new content fields — only wires up existing keys.
+ * Refine content sections. Single source of truth: content + setContent from Editor.
+ * Framed as review/refinement — "adjust language to reflect your business," not design.
  */
 export default function EditorContentPanel({ content, setContent }) {
   const update = (path, value) => {
@@ -41,6 +41,9 @@ export default function EditorContentPanel({ content, setContent }) {
 
   return (
     <div className="editor-content-panel">
+      <p className="editor-content-intro">
+        Adjust language to better reflect your business.
+      </p>
       <h3>Brand</h3>
       <label className="editor-label">Business name</label>
       <input
@@ -68,7 +71,7 @@ export default function EditorContentPanel({ content, setContent }) {
         onChange={(e) => update("hero", { subtext: e.target.value })}
         placeholder="Supporting message"
       />
-      <label className="editor-label">Button text (CTA)</label>
+      <label className="editor-label">Primary action</label>
       <input
         className="input"
         value={content.hero?.cta ?? ""}
