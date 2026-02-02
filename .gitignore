@@ -1,4 +1,21 @@
+# dependencies
 node_modules
-client/dist
-server/data
+
+# builds
+dist
+build
+
+# environment
 .env
+.env.local
+
+# databases
+*.db
+
+# temp / editor files
+*.save
+*~
+.DS_Store
+
+# exports
+server/export
